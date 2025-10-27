@@ -9,3 +9,23 @@
 // stampare prezzo finale con massimo 2 decimale
 
 
+let etaPrompt = prompt("Età");
+let eta = parseInt(etaPrompt);
+
+let kmPrompt = prompt("Quanti Km devi percorrere?");
+let km = parseInt(kmPrompt)
+let prezzo = km * 0.21;
+
+if (eta < 18) {
+    prezzo = (km * 0.21) - ((km * 0.21 * 20) / 100);
+}
+
+if (eta > 65) {
+    prezzo = (km * 0.21) - ((km * 0.21 * 40) / 100);
+}
+
+let roundedPrezzo = Math.round(prezzo * 100) / 100;
+
+let message = `Il prezzo del tuo biglietto è di ${roundedPrezzo}€`
+console.log(message);
+
