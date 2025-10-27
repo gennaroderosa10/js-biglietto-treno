@@ -9,23 +9,37 @@
 // stampare prezzo finale con massimo 2 decimale
 
 
-let etaPrompt = prompt("Età");
+let etaPrompt = prompt("Età"); // 10
 let eta = parseInt(etaPrompt);
 
 let kmPrompt = prompt("Quanti Km devi percorrere?");
-let km = parseInt(kmPrompt)
-let prezzo = km * 0.21;
+let km = parseInt(kmPrompt); // 20
 
-if (eta < 18) {
-    prezzo = (km * 0.21) - ((km * 0.21 * 20) / 100);
+let prezzoPieno = km * 0.21; // 4.2
+
+let prezzoFinale;
+
+if (eta < 18) { // true
+    let sconto = 20;
+    let prezzoDaScontare = (prezzoPieno * sconto) / 100; // (4.2 * 100) / 20 = 21
+    prezzoFinale = prezzoPieno - prezzoDaScontare;
+
+    // prezzoPieno = (km * 0.21) - ((km * 0.21 * 20) / 100);
+} else if (eta > 65) {
+    let sconto = 40;
+    let prezzoDaScontare = (prezzoPieno * sconto) / 100;
+    prezzoFinale = prezzoPieno - prezzoDaScontare;
+
+    // prezzoPieno = (km * 0.21) - ((km * 0.21 * 40) / 100);
+} else {
+    prezzoFinale = prezzoPieno;
 }
 
-if (eta > 65) {
-    prezzo = (km * 0.21) - ((km * 0.21 * 40) / 100);
-}
 
-let roundedPrezzo = Math.round(prezzo * 100) / 100;
 
-let message = `Il prezzo del tuo biglietto è di ${roundedPrezzo}€`
+
+const prezzoArrotondato = prezzoFinale.toFixed(2);
+
+let message = `Il prezzo del tuo biglietto è di ${prezzoArrotondato}€`;
 console.log(message);
 
