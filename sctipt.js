@@ -9,19 +9,27 @@
 // stampare prezzo finale con massimo 2 decimale
 
 
-let etaPrompt = prompt("Età"); // 10
+let etaPrompt = prompt("Età");
 let eta = parseInt(etaPrompt);
 
 let kmPrompt = prompt("Quanti Km devi percorrere?");
-let km = parseInt(kmPrompt); // 20
+let km = parseInt(kmPrompt);
 
-let prezzoPieno = km * 0.21; // 4.2
+let prezzoPieno = km * 0.21;
 
 let prezzoFinale;
 
-if (eta < 18) { // true
+if (isNaN(eta) || isNaN(km)) {
+    alert("inserisci un valore corretto");
+
+} else if (eta <= 0 || km <= 0) {
+    alert("inserisci un valore corretto");
+
+}
+
+if (eta < 18) {
     let sconto = 20;
-    let prezzoDaScontare = (prezzoPieno * sconto) / 100; // (4.2 * 100) / 20 = 21
+    let prezzoDaScontare = (prezzoPieno * sconto) / 100;
     prezzoFinale = prezzoPieno - prezzoDaScontare;
 
     // prezzoPieno = (km * 0.21) - ((km * 0.21 * 20) / 100);
